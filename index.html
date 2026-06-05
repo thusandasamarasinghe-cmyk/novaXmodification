@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova X Modifications</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e50000;
+    --red-dark: #8b0000;
+    --red-glow: #ff2222;
+    --black: #000000;
+    --dark: #0a0a0a;
+    --dark2: #111111;
+    --dark3: #1a1a1a;
+    --white: #ffffff;
+    --gray: #888888;
+    --green: #00ff44;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 50%, #0a0a0a 100%);
+    border-bottom: 2px solid var(--red);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 0 30px rgba(229,0,0,0.4);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .logo-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--red);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 18px;
+    color: white;
+    animation: pulse-logo 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-logo {
+    0%, 100% { box-shadow: 0 0 15px rgba(229,0,0,0.6); }
+    50% { box-shadow: 0 0 30px rgba(229,0,0,1), 0 0 60px rgba(229,0,0,0.4); }
+  }
+
+  .logo-text h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-shadow: 0 0 20px rgba(229,0,0,0.8);
+  }
+
+  .logo-text span {
+    font-size: 0.75rem;
+    color: var(--red);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  nav {
+    display: flex;
+    gap: 30px;
+  }
+
+  nav a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--red);
+    text-shadow: 0 0 10px var(--red);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(229,0,0,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, #fff 0%, #ff4444 50%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    animation: shimmer 3s linear infinite;
+    background-size: 200%;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--gray);
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+  }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 0 40px 40px;
+    border: 1px solid var(--red-dark);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 14px 20px;
+    background: var(--dark2);
+    border: none;
+    color: var(--gray);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-right: 1px solid var(--red-dark);
+  }
+
+  .tab-btn:last-child { border-right: none; }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  /* ===== CONTENT SECTIONS ===== */
+  .section { display: none; padding: 0 40px 60px; }
+  .section.active { display: block; }
+
+  /* ===== MOD GRID ===== */
+  .mods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .mod-card {
+    background: var(--dark2);
+    border: 1px solid #2a0000;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .mod-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+  }
+
+  .mod-card:hover {
+    border-color: var(--red);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(229,0,0,0.3);
+  }
+
+  .mod-thumb {
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(135deg, #1a0000, #0a0000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    color: var(--red);
+    text-shadow: 0 0 20px var(--red);
+  }
+
+  .mod-info {
+    padding: 18px;
+  }
+
+  .mod-info h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .mod-info p {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: 15px;
+    line-height: 1.5;
+  }
+
+  .mod-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .mod-version {
+    background: rgba(229,0,0,0.15);
+    color: var(--red);
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .mod-size {
+    font-size: 0.75rem;
+    color: var(--gray);
+  }
+
+  /* ===== DOWNLOAD BUTTON ===== */
+  .download-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .download-btn:hover {
+    background: var(--red);
+    box-shadow: 0 0 20px rgba(229,0,0,0.5);
+  }
+
+  /* Subscribe Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--dark2);
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    padding: 40px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(229,0,0,0.4);
+    animation: modal-in 0.3s ease;
+  }
+
+  @keyframes modal-in {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+
+  .modal h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .modal p {
+    color: var(--gray);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    line-height: 1.6;
+  }
+
+  .modal .yt-sub-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--red);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .modal .yt-sub-btn:hover {
+    background: #ff2222;
+    box-shadow: 0 0 25px rgba(229,0,0,0.7);
+  }
+
+  /* Processing state */
+  .processing-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--dark3);
+    border: 1px solid #444;
+    color: var(--gray);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    cursor: not-allowed;
+    margin-bottom: 15px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #333;
+    border-top-color: var(--red);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .final-dl-btn {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(0,255,68,0.2);
+    animation: green-pulse 1.5s ease-in-out infinite;
+  }
+
+  .final-dl-btn:hover {
+    background: rgba(0,255,68,0.1);
+    box-shadow: 0 0 35px rgba(0,255,68,0.5);
+  }
+
+  @keyframes green-pulse {
+    0%, 100% { box-shadow: 0 0 15px rgba(0,255,68,0.3); }
+    50% { box-shadow: 0 0 35px rgba(0,255,68,0.6); }
+  }
+
+  .modal-close {
+    background: transparent;
+    border: none;
+    color: var(--gray);
+    font-size: 1.5rem;
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+  }
+
+  /* ===== YOUTUBE SECTION ===== */
+  .videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .video-card {
+    background: var(--dark2);
+    border: 1px solid #1a1a1a;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .video-card:hover {
+    border-color: var(--red);
+    box-shadow: 0 8px 30px rgba(229,0,0,0.2);
+  }
+
+  .video-thumb-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .video-thumb-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a0000, #0a0000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .play-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .video-placeholder:hover .play-icon {
+    background: #ff2222;
+    box-shadow: 0 0 30px rgba(229,0,0,0.7);
+    transform: scale(1.1);
+  }
+
+  .video-info {
+    padding: 15px;
+  }
+
+  .video-info h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .video-info p {
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+
+  .watch-btn {
+    display: block;
+    margin: 12px 15px 15px;
+    padding: 10px;
+    background: rgba(229,0,0,0.1);
+    border: 1px solid var(--red-dark);
+    color: var(--red);
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-radius: 3px;
+    transition: all 0.3s;
+  }
+
+  .watch-btn:hover {
+    background: var(--red);
+    color: white;
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-header h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .section-header .divider {
+    width: 80px;
+    height: 2px;
+    background: var(--red);
+    margin: 0 auto;
+    box-shadow: 0 0 10px var(--red);
+  }
+
+  /* ===== ADMIN PANEL ===== */
+  #admin-section {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .admin-login {
+    background: var(--dark2);
+    border: 1px solid var(--red-dark);
+    border-radius: 8px;
+    padding: 40px;
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .admin-login h3 {
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    color: var(--red);
+  }
+
+  .admin-panel { display: none; }
+  .admin-panel.open { display: block; }
+
+  .admin-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 30px;
+    border: 1px solid var(--red-dark);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .admin-tab {
+    flex: 1;
+    padding: 12px;
+    background: var(--dark2);
+    border: none;
+    color: var(--gray);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-right: 1px solid var(--red-dark);
+  }
+
+  .admin-tab:last-child { border-right: none; }
+  .admin-tab.active, .admin-tab:hover { background: var(--red); color: white; }
+
+  .admin-content { display: none; }
+  .admin-content.active { display: block; }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--gray);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    background: var(--dark3);
+    border: 1px solid #333;
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--red);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .save-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--red);
+    border: none;
+    color: white;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+
+  .save-btn:hover {
+    background: #ff2222;
+    box-shadow: 0 0 20px rgba(229,0,0,0.5);
+  }
+
+  /* Input field */
+  .input-field {
+    width: 100%;
+    padding: 12px 15px;
+    background: var(--dark3);
+    border: 1px solid #333;
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    outline: none;
+  }
+
+  .input-field:focus { border-color: var(--red); }
+
+  /* Item list */
+  .item-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--dark3);
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 12px 15px;
+    gap: 10px;
+  }
+
+  .item-row span {
+    font-size: 0.85rem;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .del-btn {
+    background: transparent;
+    border: 1px solid #444;
+    color: var(--red);
+    width: 28px;
+    height: 28px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .del-btn:hover { background: var(--red); color: white; }
+
+  .success-msg {
+    color: var(--green);
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 10px;
+    display: none;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid #1a1a1a;
+    text-align: center;
+    padding: 30px;
+    color: var(--gray);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+
+  footer span { color: var(--red); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header { padding: 15px 20px; flex-direction: column; gap: 15px; }
+    nav { gap: 15px; }
+    .hero { padding: 50px 20px 40px; }
+    .section { padding: 0 20px 50px; }
+    .logo-text h1 { font-size: 1.1rem; }
+    .tabs { margin: 0 20px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">NX</div>
+    <div class="logo-text">
+      <h1>NOVA X</h1>
+      <span>Modifications</span>
+    </div>
+  </div>
+  <nav>
+    <a class="active" onclick="showTab('mods', this)">MODS</a>
+    <a onclick="showTab('videos', this)">VIDEOS</a>
+    <a onclick="showTab('admin', this)">ADMIN</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h2>NOVA X MODIFICATIONS</h2>
+  <p>DOWNLOAD · EXPLORE · LEVEL UP</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('mods', this, true)">⬇ MODS</button>
+  <button class="tab-btn" onclick="showTab('videos', this, true)">▶ VIDEOS</button>
+  <button class="tab-btn" onclick="showTab('admin', this, true)">⚙ ADMIN</button>
+</div>
+
+<!-- ===== MODS SECTION ===== -->
+<div id="mods-section" class="section active">
+  <div class="section-header">
+    <h2>AVAILABLE MODS</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="mods-grid" id="mods-grid">
+    <!-- Dynamically filled -->
+  </div>
+  <div id="no-mods" style="text-align:center;color:var(--gray);padding:60px 0;display:none;">
+    <p style="font-family:'Orbitron',monospace;letter-spacing:3px;font-size:0.9rem;">NO MODS AVAILABLE YET</p>
+    <p style="margin-top:10px;font-size:0.85rem;">Add mods via the Admin panel.</p>
+  </div>
+</div>
+
+<!-- ===== VIDEOS SECTION ===== -->
+<div id="videos-section" class="section">
+  <div class="section-header">
+    <h2>YOUTUBE VIDEOS</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="videos-grid" id="videos-grid">
+    <!-- Dynamically filled -->
+  </div>
+  <div id="no-videos" style="text-align:center;color:var(--gray);padding:60px 0;display:none;">
+    <p style="font-family:'Orbitron',monospace;letter-spacing:3px;font-size:0.9rem;">NO VIDEOS ADDED YET</p>
+    <p style="margin-top:10px;font-size:0.85rem;">Add video links via the Admin panel.</p>
+  </div>
+</div>
+
+<!-- ===== ADMIN SECTION ===== -->
+<div id="admin-section" class="section">
+  <div class="section-header">
+    <h2>ADMIN PANEL</h2>
+    <div class="divider"></div>
+  </div>
+
+  <!-- Login -->
+  <div class="admin-login" id="admin-login">
+    <h3>🔐 ACCESS</h3>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="admin-pass" placeholder="Enter password" onkeydown="if(event.key==='Enter') adminLogin()">
+    </div>
+    <button class="save-btn" onclick="adminLogin()">LOGIN</button>
+    <p id="login-err" style="color:var(--red);font-size:0.8rem;margin-top:10px;display:none;">Incorrect password</p>
+  </div>
+
+  <!-- Panel -->
+  <div class="admin-panel" id="admin-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <p style="color:var(--green);font-size:0.85rem;letter-spacing:2px;">● LOGGED IN</p>
+      <button onclick="adminLogout()" style="background:transparent;border:1px solid #444;color:var(--gray);padding:8px 15px;cursor:pointer;border-radius:3px;font-family:'Rajdhani',sans-serif;font-size:0.8rem;letter-spacing:1px;">LOGOUT</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="showAdminTab('add-mod', this)">+ ADD MOD</button>
+      <button class="admin-tab" onclick="showAdminTab('add-video', this)">+ ADD VIDEO</button>
+      <button class="admin-tab" onclick="showAdminTab('manage-mods', this)">MANAGE MODS</button>
+      <button class="admin-tab" onclick="showAdminTab('manage-videos', this)">MANAGE VIDEOS</button>
+    </div>
+
+    <!-- Add Mod -->
+    <div class="admin-content active" id="add-mod">
+      <div class="form-group">
+        <label>Mod Name</label>
+        <input type="text" id="mod-name" placeholder="e.g. Speed Boost Mod v2">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="mod-desc" placeholder="Short description of the mod..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Version</label>
+        <input type="text" id="mod-ver" placeholder="e.g. v2.0.1">
+      </div>
+      <div class="form-group">
+        <label>File Size</label>
+        <input type="text" id="mod-size" placeholder="e.g. 45 MB">
+      </div>
+      <div class="form-group">
+        <label>MediaFire Download Link</label>
+        <input type="url" id="mod-link" placeholder="https://www.mediafire.com/...">
+      </div>
+      <div class="form-group">
+        <label>Icon Emoji</label>
+        <input type="text" id="mod-icon" placeholder="e.g. 🔥 ⚡ 🎮" maxlength="4">
+      </div>
+      <button class="save-btn" onclick="addMod()">SAVE MOD</button>
+      <p class="success-msg" id="mod-success">✓ Mod added successfully!</p>
+    </div>
+
+    <!-- Add Video -->
+    <div class="admin-content" id="add-video">
+      <div class="form-group">
+        <label>Video Title</label>
+        <input type="text" id="vid-title" placeholder="e.g. Top 5 Mods for...">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" id="vid-desc" placeholder="Short description">
+      </div>
+      <div class="form-group">
+        <label>YouTube Video URL or ID</label>
+        <input type="text" id="vid-url" placeholder="https://youtu.be/... or video ID">
+      </div>
+      <button class="save-btn" onclick="addVideo()">SAVE VIDEO</button>
+      <p class="success-msg" id="vid-success">✓ Video added successfully!</p>
+    </div>
+
+    <!-- Manage Mods -->
+    <div class="admin-content" id="manage-mods">
+      <p style="color:var(--gray);font-size:0.85rem;margin-bottom:15px;letter-spacing:1px;">ALL MODS</p>
+      <div class="item-list" id="admin-mod-list"></div>
+    </div>
+
+    <!-- Manage Videos -->
+    <div class="admin-content" id="manage-videos">
+      <p style="color:var(--gray);font-size:0.85rem;margin-bottom:15px;letter-spacing:1px;">ALL VIDEOS</p>
+      <div class="item-list" id="admin-vid-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBSCRIBE MODAL -->
+<div class="modal-overlay" id="sub-modal">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon">🎮</div>
+    <h3>ONE STEP TO GO</h3>
+    <p>Subscribe to our YouTube channel to unlock your download. It's free and helps us create more mods!</p>
+    <a class="yt-sub-btn" id="yt-sub-btn" href="#" target="_blank" onclick="startProcessing()">
+      ▶ SUBSCRIBE TO NOVA X
+    </a>
+    <div class="processing-btn" id="processing-btn">
+      <div class="spinner"></div>
+      VERIFYING SUBSCRIPTION...
+    </div>
+    <a class="final-dl-btn" id="final-dl-btn" href="#" target="_blank">
+      ✓ DOWNLOAD YOUR FILE
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 <span>NOVA X MODIFICATIONS</span> · ALL RIGHTS RESERVED</p>
+</footer>
+
+<script>
+// ===== DATA STORAGE =====
+let mods = JSON.parse(localStorage.getItem('nx_mods') || '[]');
+let videos = JSON.parse(localStorage.getItem('nx_videos') || '[]');
+const YT_CHANNEL = localStorage.getItem('nx_yt_channel') || 'https://www.youtube.com/@NovaxMods';
+const ADMIN_PASS = 'novax2024';
+
+let currentModLink = '';
+
+// ===== TAB SWITCHING =====
+function showTab(tab, el, fromBtn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(tab + '-section').classList.add('active');
+
+  if (fromBtn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  } else {
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  }
+  el.classList.add('active');
+
+  if (tab === 'mods') renderMods();
+  if (tab === 'videos') renderVideos();
+  if (tab === 'admin' && document.getElementById('admin-panel').classList.contains('open')) {
+    renderAdminLists();
+  }
+}
+
+function showAdminTab(tab, el) {
+  document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+
+  if (tab === 'manage-mods' || tab === 'manage-videos') renderAdminLists();
+}
+
+// ===== RENDER MODS =====
+function renderMods() {
+  const grid = document.getElementById('mods-grid');
+  const noMods = document.getElementById('no-mods');
+  grid.innerHTML = '';
+  if (!mods.length) { noMods.style.display = 'block'; return; }
+  noMods.style.display = 'none';
+  mods.forEach((mod, i) => {
+    grid.innerHTML += `
+      <div class="mod-card">
+        <div class="mod-thumb">${mod.icon || '🎮'}</div>
+        <div class="mod-info">
+          <h3>${mod.name}</h3>
+          <p>${mod.desc}</p>
+          <div class="mod-meta">
+            <span class="mod-version">${mod.ver || 'v1.0'}</span>
+            <span class="mod-size">${mod.size || ''}</span>
+          </div>
+          <button class="download-btn" onclick="openSubModal('${mod.link}')">⬇ DOWNLOAD MOD</button>
+        </div>
+      </div>`;
+  });
+}
+
+// ===== RENDER VIDEOS =====
+function renderVideos() {
+  const grid = document.getElementById('videos-grid');
+  const noVids = document.getElementById('no-videos');
+  grid.innerHTML = '';
+  if (!videos.length) { noVids.style.display = 'block'; return; }
+  noVids.style.display = 'none';
+  videos.forEach((v) => {
+    const vid = extractYTId(v.url);
+    const thumb = vid ? `https://img.youtube.com/vi/${vid}/hqdefault.jpg` : '';
+    const ytLink = vid ? `https://www.youtube.com/watch?v=${vid}` : v.url;
+    grid.innerHTML += `
+      <div class="video-card">
+        <div class="video-thumb-wrap">
+          ${vid ? `
+            <div class="video-placeholder" onclick="loadVideo(this, '${vid}')">
+              <img src="${thumb}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.6;" onerror="this.style.display='none'">
+              <div class="play-icon">▶</div>
+            </div>` : `
+            <div class="video-placeholder">
+              <div class="play-icon">▶</div>
+            </div>`}
+        </div>
+        <div class="video-info">
+          <h3>${v.title}</h3>
+          <p>${v.desc || ''}</p>
+        </div>
+        <a class="watch-btn" href="${ytLink}" target="_blank">▶ WATCH ON YOUTUBE</a>
+      </div>`;
+  });
+}
+
+function loadVideo(el, vid) {
+  const wrap = el.parentElement;
+  el.remove();
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://www.youtube.com/embed/${vid}?autoplay=1`;
+  iframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:none;';
+  iframe.allow = 'autoplay; encrypted-media';
+  wrap.appendChild(iframe);
+}
+
+function extractYTId(url) {
+  if (!url) return null;
+  const m = url.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : (url.length === 11 ? url : null);
+}
+
+// ===== SUBSCRIBE MODAL =====
+function openSubModal(link) {
+  currentModLink = link;
+  document.getElementById('sub-modal').classList.add('open');
+  document.getElementById('yt-sub-btn').href = YT_CHANNEL;
+  document.getElementById('yt-sub-btn').style.display = 'flex';
+  document.getElementById('processing-btn').style.display = 'none';
+  document.getElementById('final-dl-btn').style.display = 'none';
+  document.getElementById('final-dl-btn').href = link;
+}
+
+function closeModal() {
+  document.getElementById('sub-modal').classList.remove('open');
+}
+
+function startProcessing() {
+  const subBtn = document.getElementById('yt-sub-btn');
+  const procBtn = document.getElementById('processing-btn');
+  const dlBtn = document.getElementById('final-dl-btn');
+
+  setTimeout(() => {
+    subBtn.style.display = 'none';
+    procBtn.style.display = 'flex';
+
+    setTimeout(() => {
+      procBtn.style.display = 'none';
+      dlBtn.style.display = 'flex';
+      dlBtn.href = currentModLink;
+    }, 3000);
+  }, 500);
+}
+
+// ===== ADMIN =====
+function adminLogin() {
+  const pass = document.getElementById('admin-pass').value;
+  if (pass === ADMIN_PASS) {
+    document.getElementById('admin-login').style.display = 'none';
+    document.getElementById('admin-panel').classList.add('open');
+    renderAdminLists();
+  } else {
+    document.getElementById('login-err').style.display = 'block';
+  }
+}
+
+function adminLogout() {
+  document.getElementById('admin-login').style.display = 'block';
+  document.getElementById('admin-panel').classList.remove('open');
+  document.getElementById('admin-pass').value = '';
+  document.getElementById('login-err').style.display = 'none';
+}
+
+function addMod() {
+  const name = document.getElementById('mod-name').value.trim();
+  const link = document.getElementById('mod-link').value.trim();
+  if (!name || !link) { alert('Mod name and MediaFire link are required!'); return; }
+  mods.push({
+    name,
+    desc: document.getElementById('mod-desc').value.trim(),
+    ver: document.getElementById('mod-ver').value.trim(),
+    size: document.getElementById('mod-size').value.trim(),
+    link,
+    icon: document.getElementById('mod-icon').value.trim() || '🎮'
+  });
+  localStorage.setItem('nx_mods', JSON.stringify(mods));
+  ['mod-name','mod-desc','mod-ver','mod-size','mod-link','mod-icon'].forEach(id => document.getElementById(id).value = '');
+  const msg = document.getElementById('mod-success');
+  msg.style.display = 'block';
+  setTimeout(() => msg.style.display = 'none', 3000);
+}
+
+function addVideo() {
+  const title = document.getElementById('vid-title').value.trim();
+  const url = document.getElementById('vid-url').value.trim();
+  if (!title || !url) { alert('Title and URL are required!'); return; }
+  videos.push({
+    title,
+    desc: document.getElementById('vid-desc').value.trim(),
+    url
+  });
+  localStorage.setItem('nx_videos', JSON.stringify(videos));
+  ['vid-title','vid-desc','vid-url'].forEach(id => document.getElementById(id).value = '');
+  const msg = document.getElementById('vid-success');
+  msg.style.display = 'block';
+  setTimeout(() => msg.style.display = 'none', 3000);
+}
+
+function renderAdminLists() {
+  const ml = document.getElementById('admin-mod-list');
+  const vl = document.getElementById('admin-vid-list');
+  ml.innerHTML = mods.length ? mods.map((m,i) => `
+    <div class="item-row">
+      <span>${m.icon} ${m.name}</span>
+      <span style="color:var(--gray);font-size:0.75rem;">${m.size || ''}</span>
+      <button class="del-btn" onclick="deleteMod(${i})">✕</button>
+    </div>`).join('') : '<p style="color:var(--gray);font-size:0.85rem;">No mods added yet.</p>';
+
+  vl.innerHTML = videos.length ? videos.map((v,i) => `
+    <div class="item-row">
+      <span>▶ ${v.title}</span>
+      <button class="del-btn" onclick="deleteVideo(${i})">✕</button>
+    </div>`).join('') : '<p style="color:var(--gray);font-size:0.85rem;">No videos added yet.</p>';
+}
+
+function deleteMod(i) {
+  if (confirm('Delete this mod?')) {
+    mods.splice(i, 1);
+    localStorage.setItem('nx_mods', JSON.stringify(mods));
+    renderAdminLists();
+  }
+}
+
+function deleteVideo(i) {
+  if (confirm('Delete this video?')) {
+    videos.splice(i, 1);
+    localStorage.setItem('nx_videos', JSON.stringify(videos));
+    renderAdminLists();
+  }
+}
+
+// Close modal on overlay click
+document.getElementById('sub-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Init
+renderMods();
+</script>
+</body>
+</html>
